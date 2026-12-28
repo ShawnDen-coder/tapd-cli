@@ -1,0 +1,31 @@
+{
+  "name": "tapd-cli-workspace",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "cli": "node packages/cli/dist/main.js",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cli": "pnpm --filter tapd-cli test",
+    "test:package": "pnpm -r run test:package",
+    "prepare": "node scripts/install-hooks.mjs",
+    "hooks:install": "lefthook install",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "fmt": "biome format --write .",
+    "lint:boundaries": "node scripts/check-boundaries.mjs",
+    "formal:cli": "node verification/check.mjs Cli",
+    "formal": "pnpm formal:cli"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "typescript": "~5.9.3",
+    "vitest": "3.2.4"
+  }
+}

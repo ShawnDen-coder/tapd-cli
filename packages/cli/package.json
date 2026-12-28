@@ -1,0 +1,39 @@
+{
+  "name": "tapd-cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Query, inspect schema and safely update TAPD entities from terminals and AI agents.",
+  "author": {
+    "name": "ShawnDen-coder",
+    "url": "https://github.com/ShawnDen-coder"
+  },
+  "type": "module",
+  "bin": {
+    "tapd": "dist/main.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "pnpm build && tsc --noEmit -p tsconfig.tests.json",
+    "test": "pnpm build && vitest run --config ../../vitest.config.ts --project cli",
+    "test:package": "node ../../scripts/test-packed.mjs"
+  },
+  "dependencies": {
+    "@tapd/tapd-node-sdk": "1.69.0",
+    "commander": "14.0.3",
+    "jsonc-parser": "3.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "~5.9.3"
+  }
+}
